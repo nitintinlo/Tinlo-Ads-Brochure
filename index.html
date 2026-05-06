@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Technologist Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css">
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0a0a0c',
+                        primary: '#6d28d9',
+                        secondary: '#ec4899',
+                        accent: '#14b8a6',
+                        light: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-light overflow-x-hidden antialiased selection:bg-primary selection:text-white">
+
+    <!-- Interactive Canvas Background -->
+    <canvas id="heroCanvas" class="fixed inset-0 z-0 pointer-events-none"></canvas>
+
+    <!-- Liquid Gradient Overlay -->
+    <div
+        class="fixed inset-0 z-0 opacity-40 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/30 via-dark/80 to-dark pointer-events-none">
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="cursor"
+        class="fixed w-6 h-6 rounded-full bg-white mix-blend-difference pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-transform duration-100 ease-out hidden md:block">
+    </div>
+    <div id="cursor-follower"
+        class="fixed w-12 h-12 rounded-full border-2 border-white mix-blend-difference pointer-events-none z-50 transform -translate-x-1/2 -translate-y-1/2 transition-all duration-300 ease-out hidden md:block opacity-50">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-40 top-0 py-6 px-8 md:px-16 flex justify-between items-center mix-blend-difference">
+        <a href="#" class="flex items-center shrink-0">
+            <img src="./Tinlo ads png white.png" alt="Tinlo Ads Logo" class="h-10 md:h-14 w-auto object-contain">
+        </a>
+        <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest">
+            <a href="#web-dev" class="hover:text-primary transition-colors">Websites</a>
+            <a href="#marketing" class="hover:text-primary transition-colors">Marketing</a>
+            <a href="#branding-ai" class="hover:text-primary transition-colors">Branding</a>
+            <a href="#creative-ai" class="hover:text-primary transition-colors">Creative</a>
+            <a href="#surprise" class="hover:text-primary transition-colors">Surprise</a>
+            <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+        </div>
+        <div class="md:hidden block navbar-burger cursor-pointer text-white">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16">
+                </path>
+            </svg>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="navbar-menu hidden relative z-50">
+        <div class="navbar-backdrop fixed inset-0 bg-dark opacity-95"></div>
+        <nav
+            class="fixed top-0 left-0 bottom-0 flex flex-col w-full max-w-sm py-8 px-8 bg-black border-r border-gray-800 overflow-y-auto">
+            <div class="flex items-center justify-between mb-12">
+                <a class="flex items-center shrink-0" href="#">
+                    <img src="./Tinlo ads png white.png" alt="Tinlo Ads Logo" class="h-12 w-auto object-contain">
+                </a>
+                <button class="navbar-close">
+                    <svg class="h-6 w-6 text-gray-400 cursor-pointer hover:text-white"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <ul>
+                <li class="mb-4"><a
+                        class="block p-4 text-sm font-semibold text-gray-300 hover:text-white uppercase tracking-widest"
+                        href="#web-dev">Websites</a></li>
+                <li class="mb-4"><a
+                        class="block p-4 text-sm font-semibold text-gray-300 hover:text-white uppercase tracking-widest"
+                        href="#marketing">Marketing</a></li>
+                <li class="mb-4"><a
+                        class="block p-4 text-sm font-semibold text-gray-300 hover:text-white uppercase tracking-widest"
+                        href="#branding-ai">Branding</a></li>
+                <li class="mb-4"><a
+                        class="block p-4 text-sm font-semibold text-gray-300 hover:text-white uppercase tracking-widest"
+                        href="#surprise">Surprise Experience</a></li>
+                <li class="mb-4"><a
+                        class="block p-4 text-sm font-semibold text-gray-300 hover:text-white uppercase tracking-widest"
+                        href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto flex flex-col items-center">
+            <div
+                class="fade-up inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs uppercase tracking-[0.3em] mb-6">
+                Creative Studio • Digital Innovation
+            </div>
+            <h1 class="fade-up text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tighter leading-tight mb-8">
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400">
+                    Build. Scale. Dominate
+                </span>
+                <span class="block relative mt-4">
+                    <span
+                        class="absolute -inset-2 bg-gradient-to-r from-primary to-accent opacity-30 blur-2xl rounded-full"></span>
+                    <span
+                        class="relative text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">
+                        Your Digital Presence.
+                    </span>
+                </span>
+            </h1>
+            <p class="fade-up text-lg md:text-xl text-gray-400 max-w-3xl mx-auto font-light mb-12"
+                style="transition-delay: 200ms;">
+                We design high-performing websites, create powerful brand identities, and drive real business growth
+                using content, ads, and AI automation.
+            </p>
+            <div class="fade-up flex flex-wrap justify-center gap-6" style="transition-delay: 400ms;">
+                <a href="#contact"
+                    class="group relative px-10 py-5 rounded-full bg-white text-dark font-bold overflow-hidden shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(109,40,217,0.4)] transition-all duration-300">
+                    <span class="relative z-10">Start a Project</span>
+                    <div
+                        class="absolute inset-0 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-left bg-gradient-to-r from-primary to-secondary z-0">
+                    </div>
+                    <span
+                        class="absolute inset-0 w-full h-full flex items-center justify-center opacity-0 group-hover:opacity-100 text-white z-10 transition-opacity duration-300">Start
+                        a Project</span>
+                </a>
+                <a href="#web-dev"
+                    class="px-10 py-5 rounded-full border border-white/20 hover:border-white/60 hover:bg-white/5 transition-all duration-300 font-bold backdrop-blur-sm tracking-wide">
+                    View Services
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+            <svg class="w-6 h-6 text-white/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+                </path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Website Development Section -->
+    <section id="web-dev" class="py-24 md:py-32 relative z-10 bg-transparent">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center mb-20 fade-up">
+                <div
+                    class="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs uppercase tracking-[0.3em] mb-6">
+                    Website Development</div>
+                <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 text-white text-center">Website Development
+                    Solutions</h2>
+                <p class="text-lg text-gray-400 max-w-3xl mx-auto font-light">Your website isn’t just a design — it’s
+                    your digital salesman. We build fast, modern, and conversion-focused websites tailored for your
+                    business goals.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Static Website -->
+                <div
+                    class="fade-up group bg-black/40 border border-white/10 rounded-3xl p-8 lg:p-12 backdrop-blur-md hover:-translate-y-2 hover:border-primary/40 transition-all duration-500 flex flex-col relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fas fa-bolt text-7xl text-primary"></i>
+                    </div>
+                    <h3 class="text-3xl font-bold text-white mb-4">Static Website</h3>
+                    <p class="text-gray-400 mb-8 font-light">Clean, fast-loading websites designed for simplicity and
+                        performance.</p>
+
+                    <ul class="space-y-4 mb-10 text-gray-300">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-primary text-sm"></i> Lightning
+                            fast performance</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-primary text-sm"></i> Mobile
+                            responsive design</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-primary text-sm"></i>
+                            SEO-friendly structure</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-primary text-sm"></i> Perfect
+                            for portfolios & small businesses</li>
+                    </ul>
+
+                    <div class="mt-auto">
+                        <div class="text-sm text-gray-500 uppercase tracking-widest mb-2">Starting at</div>
+                        <div class="text-4xl font-extrabold text-white mb-8">₹12,000</div>
+                        <a href="#contact"
+                            class="block w-full py-4 rounded-xl bg-primary/10 border border-primary/30 text-primary font-bold text-center hover:bg-primary hover:text-white transition-all duration-300 uppercase tracking-widest text-sm">Get
+                            Started</a>
+                    </div>
+                </div>
+
+                <!-- Dynamic Website -->
+                <div class="fade-up group bg-black/40 border border-white/10 rounded-3xl p-8 lg:p-12 backdrop-blur-md hover:-translate-y-2 hover:border-secondary/40 transition-all duration-500 flex flex-col relative overflow-hidden"
+                    style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i class="fas fa-database text-7xl text-secondary"></i>
+                    </div>
+                    <div
+                        class="absolute top-6 left-6 px-3 py-1 bg-secondary/20 border border-secondary/30 rounded-full text-[10px] uppercase font-bold text-secondary tracking-widest">
+                        Most Powerful</div>
+                    <h3 class="text-3xl font-bold text-white mb-4 mt-4">Dynamic Website</h3>
+                    <p class="text-gray-400 mb-8 font-light">Powerful, scalable websites with full control and
+                        automation.</p>
+
+                    <ul class="space-y-4 mb-10 text-gray-300">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-secondary text-sm"></i> Admin
+                            dashboard access</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-secondary text-sm"></i> Database
+                            & user management</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-secondary text-sm"></i> Scalable
+                            for business growth</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-secondary text-sm"></i>
+                            Integration ready (payments, CRM, etc.)</li>
+                    </ul>
+
+                    <div class="mt-auto">
+                        <div class="text-sm text-gray-500 uppercase tracking-widest mb-2">Starting at</div>
+                        <div class="text-4xl font-extrabold text-white mb-8">₹20,000</div>
+                        <a href="#contact"
+                            class="block w-full py-4 rounded-xl bg-secondary/10 border border-secondary/30 text-secondary font-bold text-center hover:bg-secondary hover:text-white transition-all duration-300 uppercase tracking-widest text-sm">Get
+                            Started</a>
+                    </div>
+                </div>
+            </div>
+            <p class="text-center text-gray-500 mt-12 text-sm italic">* Note: Domain & hosting charges apply separately
+            </p>
+        </div>
+    </section>
+
+    <!-- Digital Marketing Section -->
+    <section id="marketing" class="py-24 md:py-32 relative z-10 bg-transparent">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center mb-20 fade-up">
+                <div
+                    class="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs uppercase tracking-[0.3em] mb-6">
+                    Digital Marketing</div>
+                <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 text-white text-center">Social Media Growth &
+                    Performance Marketing</h2>
+                <p class="text-lg text-gray-400 max-w-3xl mx-auto font-light">We don’t just post content — we build
+                    attention, engagement, and revenue using data-driven strategies.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Starter Package -->
+                <div
+                    class="fade-up group bg-black/40 border border-emerald-500/20 rounded-3xl p-8 hover:-translate-y-2 hover:border-emerald-500/50 transition-all duration-500 flex flex-col relative overflow-hidden">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+                        <h3 class="text-2xl font-bold text-white">Starter Package</h3>
+                    </div>
+                    <p class="text-gray-400 mb-8 text-sm">For businesses starting their online presence</p>
+
+                    <ul class="space-y-4 mb-10 text-gray-300">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500 text-sm"></i> 12
+                            Social Media Posts</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500 text-sm"></i> 4
+                            Reels / Short Videos</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500 text-sm"></i>
+                            Caption + Hashtag Strategy</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-emerald-500 text-sm"></i> Page
+                            Management</li>
+                    </ul>
+
+                    <div class="mt-auto">
+                        <div class="text-3xl font-extrabold text-white mb-6">₹8,000 – ₹12,000</div>
+                        <a href="#contact"
+                            class="block w-full py-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 font-bold text-center hover:bg-emerald-500 hover:text-white transition-all duration-300 uppercase tracking-widest text-xs">Choose
+                            Starter</a>
+                    </div>
+                </div>
+
+                <!-- Growth Package -->
+                <div class="fade-up group bg-black/40 border border-yellow-500/20 rounded-3xl p-8 hover:-translate-y-2 hover:border-yellow-500/50 transition-all duration-500 flex flex-col relative overflow-hidden"
+                    style="transition-delay: 150ms;">
+                    <div
+                        class="absolute top-6 right-6 px-3 py-1 bg-yellow-500/20 border border-yellow-500/30 rounded-full text-[10px] uppercase font-bold text-yellow-500 tracking-widest">
+                        Popular Choice</div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-3 h-3 rounded-full bg-yellow-500 animate-pulse"></div>
+                        <h3 class="text-2xl font-bold text-white">Growth Package</h3>
+                    </div>
+                    <p class="text-gray-400 mb-8 text-sm">For businesses ready to scale</p>
+
+                    <ul class="space-y-4 mb-10 text-gray-300">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-yellow-500 text-sm"></i> 20
+                            Posts + 8 Reels</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-yellow-500 text-sm"></i> Ad
+                            Creatives (Posters & Videos)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-yellow-500 text-sm"></i> Meta
+                            Ads Setup (FB & Insta)</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-yellow-500 text-sm"></i>
+                            Audience Targeting</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-yellow-500 text-sm"></i> Monthly
+                            Report</li>
+                    </ul>
+
+                    <div class="mt-auto">
+                        <div class="text-3xl font-extrabold text-white mb-6">₹15,000 – ₹25,000</div>
+                        <a href="#contact"
+                            class="block w-full py-4 rounded-xl bg-yellow-500/10 border border-yellow-500/30 text-yellow-500 font-bold text-center hover:bg-yellow-500 hover:text-white transition-all duration-300 uppercase tracking-widest text-xs">Choose
+                            Growth</a>
+                    </div>
+                </div>
+
+                <!-- Performance Package -->
+                <div class="fade-up group bg-black/40 border border-red-500/20 rounded-3xl p-8 hover:-translate-y-2 hover:border-red-500/50 transition-all duration-500 flex flex-col relative overflow-hidden"
+                    style="transition-delay: 300ms;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></div>
+                        <h3 class="text-2xl font-bold text-white">Performance</h3>
+                    </div>
+                    <p class="text-gray-400 mb-8 text-sm">For serious growth & lead generation</p>
+
+                    <ul class="space-y-4 mb-10 text-gray-300 text-sm">
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-red-500"></i> 30 Posts + Daily
+                            Stories</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-red-500"></i> 12–15 High
+                            Engagement Reels</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-red-500"></i> Full Ad Campaign
+                            Management</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-red-500"></i> Lead Generation
+                            Funnels</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-red-500"></i> WhatsApp
+                            Integration</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-check text-red-500"></i> Competitor
+                            Analysis</li>
+                    </ul>
+
+                    <div class="mt-auto">
+                        <div class="text-3xl font-extrabold text-white mb-6">₹30,000 – ₹60,000</div>
+                        <a href="#contact"
+                            class="block w-full py-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 font-bold text-center hover:bg-red-500 hover:text-white transition-all duration-300 uppercase tracking-widest text-xs">Go
+                            Performance</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branding & AI Automation Section -->
+    <section id="branding-ai" class="py-24 md:py-32 relative z-10 bg-transparent overflow-hidden">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Branding -->
+                <div
+                    class="fade-right group bg-gradient-to-br from-primary/10 to-transparent border border-white/10 rounded-[3rem] p-10 backdrop-blur-md hover:border-primary/40 transition-all duration-500 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div
+                            class="inline-block px-4 py-1 rounded-full bg-primary/20 text-primary text-[10px] font-bold uppercase tracking-widest mb-6">
+                            Branding</div>
+                        <h2 class="text-4xl font-bold text-white mb-6">Brand Identity & Positioning</h2>
+                        <p class="text-gray-400 mb-8 font-light leading-relaxed">Your brand is how people remember you.
+                            We create strong, consistent, and memorable identities that stand out.</p>
+
+                        <div class="grid grid-cols-2 gap-4 mb-10">
+                            <div
+                                class="p-4 rounded-2xl bg-white/5 border border-white/5 text-gray-300 flex items-center gap-3">
+                                <i class="fas fa-pen-nib text-primary"></i> Logo Design</div>
+                            <div
+                                class="p-4 rounded-2xl bg-white/5 border border-white/5 text-gray-300 flex items-center gap-3">
+                                <i class="fas fa-book text-primary"></i> Brand Guidelines</div>
+                            <div
+                                class="p-4 rounded-2xl bg-white/5 border border-white/5 text-gray-300 flex items-center gap-3">
+                                <i class="fas fa-eye text-primary"></i> Visual Identity</div>
+                            <div
+                                class="p-4 rounded-2xl bg-white/5 border border-white/5 text-gray-300 flex items-center gap-3">
+                                <i class="fas fa-comment text-primary"></i> Brand Messaging</div>
+                        </div>
+
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">Starting at</div>
+                                <div class="text-3xl font-bold text-white">₹12,000</div>
+                            </div>
+                            <a href="#contact"
+                                class="px-8 py-3 rounded-full bg-primary text-white font-bold text-sm transition-all hover:scale-105 active:scale-95 shadow-[0_10px_20px_rgba(109,40,217,0.3)]">Get
+                                Identity</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Automation -->
+                <div
+                    class="fade-left group bg-gradient-to-br from-accent/10 to-transparent border border-white/10 rounded-[3rem] p-10 backdrop-blur-md hover:border-accent/40 transition-all duration-500 relative overflow-hidden">
+                    <div class="relative z-10">
+                        <div
+                            class="inline-block px-4 py-1 rounded-full bg-accent/20 text-accent text-[10px] font-bold uppercase tracking-widest mb-6">
+                            Next-Gen Systems</div>
+                        <h2 class="text-4xl font-bold text-white mb-6">AI Automation & Smart Systems</h2>
+                        <p class="text-gray-400 mb-8 font-light leading-relaxed">Automate your business operations and
+                            scale faster with intelligent systems.</p>
+
+                        <div class="grid grid-cols-2 gap-4 mb-10">
+                            <div
+                                class="p-4 rounded-2xl bg-white/5 border border-white/5 text-gray-300 flex items-center gap-3">
+                                <i class="fas fa-robot text-accent"></i> Chatbots</div>
+                            <div
+                                class="p-4 rounded-2xl bg-white/5 border border-white/5 text-gray-300 flex items-center gap-3">
+                                <i class="fas fa-filter text-accent"></i> Lead Gen</div>
+                            <div
+                                class="p-4 rounded-2xl bg-white/5 border border-white/5 text-gray-300 flex items-center gap-3">
+                                <i class="fas fa-magic text-accent"></i> Content AI</div>
+                            <div
+                                class="p-4 rounded-2xl bg-white/5 border border-white/5 text-gray-300 flex items-center gap-3">
+                                <i class="fas fa-sync text-accent"></i> Workflows</div>
+                        </div>
+
+                        <div class="flex items-end justify-between">
+                            <div>
+                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-1">Starting at</div>
+                                <div class="text-3xl font-bold text-white">₹12,000</div>
+                            </div>
+                            <a href="#contact"
+                                class="px-8 py-3 rounded-full bg-accent text-white font-bold text-sm transition-all hover:scale-105 active:scale-95 shadow-[0_10px_20px_rgba(20,184,166,0.3)]">Automate
+                                Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Creative & AI Content Section -->
+    <section id="creative-ai" class="py-24 md:py-32 relative z-10 bg-transparent">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center mb-16 fade-up">
+                <div
+                    class="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs uppercase tracking-[0.3em] mb-6">
+                    Creative & Production</div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white text-center">Creative & Media Production</h2>
+                <p class="text-lg text-gray-400 max-w-3xl mx-auto font-light">High-quality visuals that capture
+                    attention and drive engagement.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+                <!-- Creative Item 1 -->
+                <div
+                    class="fade-up p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 group">
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Graphic
+                        Design</h3>
+                    <div class="text-2xl font-bold text-white mb-4">₹300 <span
+                            class="text-xs text-gray-500 font-normal">/ design</span></div>
+                </div>
+                <!-- Creative Item 2 -->
+                <div class="fade-up p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 group"
+                    style="transition-delay: 100ms;">
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Motion
+                        Graphics</h3>
+                    <div class="text-2xl font-bold text-white mb-4">₹1,200 <span
+                            class="text-xs text-gray-500 font-normal">/ 1 min</span></div>
+                </div>
+                <!-- Creative Item 3 -->
+                <div class="fade-up p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 group"
+                    style="transition-delay: 200ms;">
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Video
+                        Editing</h3>
+                    <div class="text-2xl font-bold text-white mb-4">₹8,000+</div>
+                </div>
+                <!-- Creative Item 4 -->
+                <div class="fade-up p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 group"
+                    style="transition-delay: 300ms;">
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Reel
+                        Production</h3>
+                    <div class="text-2xl font-bold text-white mb-4">₹2,500</div>
+                </div>
+                <!-- Creative Item 5 -->
+                <div class="fade-up p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300 group"
+                    style="transition-delay: 400ms;">
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">Influencer
+                        Reel</h3>
+                    <div class="text-2xl font-bold text-white mb-4">₹4,500</div>
+                </div>
+            </div>
+
+            <div class="text-center mb-16 fade-up">
+                <div
+                    class="inline-block px-4 py-1.5 rounded-full border border-accent/30 bg-accent/5 backdrop-blur-sm text-xs uppercase tracking-[0.3em] mb-6 text-accent">
+                    AI Content</div>
+                <h2 class="text-3xl md:text-5xl font-bold mb-6 text-white text-center">AI-Powered Content Production
+                </h2>
+                <p class="text-lg text-gray-400 max-w-3xl mx-auto font-light">Next-gen content creation powered by AI
+                    for speed, scale, and creativity.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div
+                    class="fade-up p-10 rounded-[2rem] bg-gradient-to-br from-white/5 to-transparent border border-white/10 hover:border-accent/40 transition-all">
+                    <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent mb-6">
+                        <i class="fas fa-magic"></i></div>
+                    <h3 class="text-2xl font-bold text-white mb-2">AI Influencer Reel</h3>
+                    <div class="text-3xl font-bold text-accent mb-6">₹2,000</div>
+                </div>
+                <div class="fade-up p-10 rounded-[2rem] bg-gradient-to-br from-white/5 to-transparent border border-white/10 hover:border-accent/40 transition-all"
+                    style="transition-delay: 150ms;">
+                    <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent mb-6">
+                        <i class="fas fa-film"></i></div>
+                    <h3 class="text-2xl font-bold text-white mb-2">AI Cinematic Ad</h3>
+                    <div class="text-3xl font-bold text-accent mb-6">₹3,500</div>
+                </div>
+                <div class="fade-up p-10 rounded-[2rem] bg-gradient-to-br from-white/5 to-transparent border border-white/10 hover:border-accent/40 transition-all"
+                    style="transition-delay: 300ms;">
+                    <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent mb-6">
+                        <i class="fas fa-music"></i></div>
+                    <h3 class="text-2xl font-bold text-white mb-2">AI Music Composition</h3>
+                    <div class="text-3xl font-bold text-accent mb-6">₹2,000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Surprise Experience (Gold Mine) -->
+    <section id="surprise" class="py-24 md:py-32 relative z-10 bg-transparent overflow-hidden">
+        <!-- Glow effect -->
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-yellow-500/10 blur-[120px] rounded-full pointer-events-none">
+        </div>
+
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <div class="text-center mb-16 fade-up">
+                <div
+                    class="inline-block px-4 py-1.5 rounded-full border border-yellow-500/30 bg-yellow-500/5 backdrop-blur-sm text-xs uppercase tracking-[0.3em] mb-6 text-yellow-500 font-bold">
+                    Your Gold Mine 💰</div>
+                <h2 class="text-4xl md:text-6xl font-bold mb-6 text-white text-center">Digital Surprise Experience</h2>
+                <p class="text-lg text-gray-400 max-w-3xl mx-auto font-light leading-relaxed">Personalized websites
+                    crafted for birthdays, anniversaries, and special moments — designed to surprise, impress, and
+                    create unforgettable memories.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Basic -->
+                <div
+                    class="fade-up p-10 rounded-[3rem] bg-black/60 border border-white/5 hover:border-white/20 transition-all duration-500 flex flex-col text-center">
+                    <h3 class="text-2xl font-bold text-white mb-2">Basic</h3>
+                    <p class="text-gray-500 text-sm mb-8">Simple and elegant surprise page</p>
+                    <div class="text-4xl font-extrabold text-white mb-10">₹1,499</div>
+                    <a href="#contact"
+                        class="mt-auto py-4 rounded-2xl border border-white/10 hover:bg-white hover:text-black transition-all font-bold uppercase tracking-widest text-xs">Book
+                        Basic</a>
+                </div>
+                <!-- Standard -->
+                <div class="fade-up p-10 rounded-[3rem] bg-gradient-to-br from-yellow-500/10 to-transparent border border-yellow-500/20 hover:border-yellow-500/50 transition-all duration-500 flex flex-col text-center relative"
+                    style="transition-delay: 150ms;">
+                    <div class="absolute top-6 right-10 text-yellow-500 text-xl"><i class="fas fa-star"></i></div>
+                    <h3 class="text-2xl font-bold text-white mb-2">Standard</h3>
+                    <p class="text-gray-500 text-sm mb-8">Enhanced design with animations & media</p>
+                    <div class="text-4xl font-extrabold text-yellow-500 mb-10">₹3,499</div>
+                    <a href="#contact"
+                        class="mt-auto py-4 rounded-2xl bg-yellow-500 text-black font-bold uppercase tracking-widest text-xs hover:shadow-[0_0_30px_rgba(234,179,8,0.4)] transition-all">Book
+                        Standard</a>
+                </div>
+                <!-- Premium -->
+                <div class="fade-up p-10 rounded-[3rem] bg-black/60 border border-white/5 hover:border-white/20 transition-all duration-500 flex flex-col text-center"
+                    style="transition-delay: 300ms;">
+                    <h3 class="text-2xl font-bold text-white mb-2">Premium</h3>
+                    <p class="text-gray-500 text-sm mb-8">Fully customized experience with storytelling</p>
+                    <div class="text-4xl font-extrabold text-white mb-10">₹7,999+</div>
+                    <a href="#contact"
+                        class="mt-auto py-4 rounded-2xl border border-white/10 hover:bg-white hover:text-black transition-all font-bold uppercase tracking-widest text-xs">Book
+                        Premium</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consulting & Audit -->
+    <section id="consulting" class="py-24 md:py-32 relative z-10 bg-transparent">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div
+                class="bg-gradient-to-r from-primary/20 to-secondary/20 border border-white/10 rounded-[2.5rem] p-10 md:p-16 backdrop-blur-xl flex flex-col md:flex-row items-center gap-10 md:gap-20">
+                <div class="flex-1 text-center md:text-left">
+                    <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">Consulting & Audits</h2>
+                    <p class="text-gray-400 font-light text-lg">Get clarity, strategy, and direction for your business
+                        growth.</p>
+                </div>
+                <div class="flex flex-col gap-6 w-full md:w-auto">
+                    <div
+                        class="flex items-center justify-between gap-10 p-5 rounded-2xl bg-white/5 border border-white/10">
+                        <span class="font-bold text-white">Brand Consulting</span>
+                        <span class="text-xl font-bold text-primary">₹500</span>
+                    </div>
+                    <div
+                        class="flex items-center justify-between gap-10 p-5 rounded-2xl bg-white/5 border border-white/10">
+                        <span class="font-bold text-white">Website Audit</span>
+                        <span class="text-xl font-bold text-secondary">₹3,000</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Who We Work With Section -->
+    <section id="who-we-work-with" class="py-24 md:py-32 relative z-10 bg-transparent">
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <div class="flex flex-col md:flex-row gap-10 md:gap-16 mb-20 items-end">
+                <div class="w-full md:w-2/3 fade-up">
+                    <div
+                        class="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs uppercase tracking-[0.3em] mb-6">
+                        Who We Work With</div>
+                    <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-6 text-white">Businesses We Help Grow</h2>
+                    <p class="text-lg text-gray-400 font-light max-w-2xl">Tinlo Ads works with ambitious businesses that
+                        want to stand out in today's digital world. From startups to established brands, we help
+                        businesses build strong identities and powerful online presence.</p>
+                </div>
+                <div class="w-full md:w-1/3 flex md:justify-end fade-up" style="transition-delay: 200ms;">
+                    <a href="#contact"
+                        class="inline-flex px-8 py-4 rounded-full border border-white/20 hover:border-white/60 hover:bg-white/5 transition-all duration-300 font-bold uppercase tracking-widest backdrop-blur-sm whitespace-nowrap">
+                        Start Your Project
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Startups -->
+                <div
+                    class="fade-up bg-gradient-to-br from-black/80 to-black/40 border border-gray-800 rounded-3xl p-8 hover:-translate-y-2 hover:border-primary/50 hover:shadow-[0_0_40px_rgba(109,40,217,0.25)] transition-all duration-300 group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                    </div>
+                    <div
+                        class="relative z-10 w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex justify-center items-center mb-6 group-hover:bg-primary/20 group-hover:border-primary/50 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
+                        <i class="fas fa-rocket text-xl text-gray-300 group-hover:text-primary transition-colors"></i>
+                    </div>
+                    <h3 class="relative z-10 text-xl font-bold mb-3 text-white">Startups</h3>
+                    <p class="relative z-10 text-sm text-gray-400 leading-relaxed font-light">New businesses that need a
+                        strong brand
+                        identity, logo, and digital presence from day one.</p>
+                </div>
+                <!-- Small Businesses -->
+                <div class="fade-up bg-gradient-to-br from-black/80 to-black/40 border border-gray-800 rounded-3xl p-8 hover:-translate-y-2 hover:border-secondary/50 hover:shadow-[0_0_40px_rgba(236,72,153,0.25)] transition-all duration-300 group relative overflow-hidden"
+                    style="transition-delay: 100ms;">
+                    <div
+                        class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                    </div>
+                    <div
+                        class="relative z-10 w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex justify-center items-center mb-6 group-hover:bg-secondary/20 group-hover:border-secondary/50 group-hover:scale-110 group-hover:-rotate-12 transition-all duration-300">
+                        <i class="fas fa-store text-xl text-gray-300 group-hover:text-secondary transition-colors"></i>
+                    </div>
+                    <h3 class="relative z-10 text-xl font-bold mb-3 text-white">Small Businesses</h3>
+                    <p class="relative z-10 text-sm text-gray-400 leading-relaxed font-light">Local businesses looking
+                        to attract more
+                        customers through modern branding and professional websites.</p>
+                </div>
+                <!-- Restaurants & Cafes -->
+                <div class="fade-up bg-gradient-to-br from-black/80 to-black/40 border border-gray-800 rounded-3xl p-8 hover:-translate-y-2 hover:border-accent/50 hover:shadow-[0_0_40px_rgba(20,184,166,0.25)] transition-all duration-300 group relative overflow-hidden"
+                    style="transition-delay: 200ms;">
+                    <div
+                        class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                    </div>
+                    <div
+                        class="relative z-10 w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex justify-center items-center mb-6 group-hover:bg-accent/20 group-hover:border-accent/50 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
+                        <i class="fas fa-utensils text-xl text-gray-300 group-hover:text-accent transition-colors"></i>
+                    </div>
+                    <h3 class="relative z-10 text-xl font-bold mb-3 text-white">Restaurants & Cafes</h3>
+                    <p class="relative z-10 text-sm text-gray-400 leading-relaxed font-light">Food brands that want
+                        eye-catching
+                        visuals, menus, social media content, and digital marketing.</p>
+                </div>
+                <!-- Clinics & Healthcare -->
+                <div class="fade-up bg-gradient-to-br from-black/80 to-black/40 border border-gray-800 rounded-3xl p-8 hover:-translate-y-2 hover:border-blue-400/50 hover:shadow-[0_0_40px_rgba(96,165,250,0.25)] transition-all duration-300 group relative overflow-hidden"
+                    style="transition-delay: 300ms;">
+                    <div
+                        class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                    </div>
+                    <div
+                        class="relative z-10 w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex justify-center items-center mb-6 group-hover:bg-blue-400/20 group-hover:border-blue-400/50 group-hover:scale-110 group-hover:-rotate-12 transition-all duration-300">
+                        <i
+                            class="fas fa-heartbeat text-xl text-gray-300 group-hover:text-blue-400 transition-colors"></i>
+                    </div>
+                    <h3 class="relative z-10 text-xl font-bold mb-3 text-white">Clinics & Healthcare</h3>
+                    <p class="relative z-10 text-sm text-gray-400 leading-relaxed font-light">Medical businesses that
+                        need
+                        professional branding, websites, and trust-building digital presence.</p>
+                </div>
+                <!-- Retail & Product Brands -->
+                <div class="fade-up bg-gradient-to-br from-black/80 to-black/40 border border-gray-800 rounded-3xl p-8 hover:-translate-y-2 hover:border-pink-500/50 hover:shadow-[0_0_40px_rgba(236,72,153,0.25)] transition-all duration-300 group relative overflow-hidden"
+                    style="transition-delay: 400ms;">
+                    <div
+                        class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                    </div>
+                    <div
+                        class="relative z-10 w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex justify-center items-center mb-6 group-hover:bg-pink-500/20 group-hover:border-pink-500/50 group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
+                        <i
+                            class="fas fa-shopping-bag text-xl text-gray-300 group-hover:text-pink-500 transition-colors"></i>
+                    </div>
+                    <h3 class="relative z-10 text-xl font-bold mb-3 text-white">Retail & Product Brands</h3>
+                    <p class="relative z-10 text-sm text-gray-400 leading-relaxed font-light">Product businesses that
+                        want strong
+                        branding, packaging design, and e-commerce websites.</p>
+                </div>
+                <!-- Personal Brands -->
+                <div class="fade-up bg-gradient-to-br from-black/80 to-black/40 border border-gray-800 rounded-3xl p-8 hover:-translate-y-2 hover:border-purple-400/50 hover:shadow-[0_0_40px_rgba(192,132,252,0.25)] transition-all duration-300 group relative overflow-hidden"
+                    style="transition-delay: 500ms;">
+                    <div
+                        class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                    </div>
+                    <div
+                        class="relative z-10 w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex justify-center items-center mb-6 group-hover:bg-purple-400/20 group-hover:border-purple-400/50 group-hover:scale-110 group-hover:-rotate-12 transition-all duration-300">
+                        <i
+                            class="fas fa-user-circle text-xl text-gray-300 group-hover:text-purple-400 transition-colors"></i>
+                    </div>
+                    <h3 class="relative z-10 text-xl font-bold mb-3 text-white">Personal Brands</h3>
+                    <p class="relative z-10 text-sm text-gray-400 leading-relaxed font-light">Creators, influencers, and
+                        professionals
+                        who want a powerful personal brand and online identity.</p>
+                </div>
+            </div>
+
+            <div class="text-center fade-up mt-16 bg-white/5 border border-white/10 rounded-2xl p-8 backdrop-blur-sm">
+                <p class="text-xl text-white font-medium">No matter the industry, if your business wants to grow, Tinlo
+                    Ads can help you build a brand that stands out.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Tinlo Ads Section -->
+    <section id="why-choose-us" class="py-24 md:py-32 relative z-10 bg-transparent overflow-hidden">
+        <div
+            class="absolute right-0 bottom-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[150px] pointer-events-none">
+        </div>
+        <div class="container mx-auto px-6 max-w-7xl relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="fade-right">
+                    <div
+                        class="inline-block px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm text-xs uppercase tracking-[0.3em] mb-6">
+                        Why Choose Tinlo Ads</div>
+                    <h2 class="text-3xl md:text-5xl lg:text-5xl font-bold mb-6 text-white leading-tight">Why Businesses
+                        Choose Tinlo Ads</h2>
+                    <p class="text-lg text-gray-400 mb-6 leading-relaxed font-light">
+                        There are many designers and agencies out there. What makes Tinlo Ads different is our focus on
+                        strategy, creativity, and real business results.
+                    </p>
+                    <p class="text-lg text-gray-400 mb-10 leading-relaxed font-light">
+                        We don’t just design visuals — we build brands that attract attention and help businesses grow.
+                    </p>
+
+                    <a href="#contact"
+                        class="inline-flex px-10 py-5 rounded-full bg-gradient-to-r from-primary to-secondary text-white font-bold uppercase tracking-widest hover:shadow-[0_0_30px_rgba(236,72,153,0.4)] transition-all duration-300 group">
+                        Work With Tinlo Ads
+                        <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="fade-left space-y-6">
+                    <!-- Point 1 -->
+                    <div
+                        class="bg-black/60 border border-white/5 rounded-3xl p-6 backdrop-blur-sm flex gap-6 hover:bg-white/5 hover:border-white/10 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-500 cursor-default group relative overflow-hidden">
+                        <div
+                            class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                        </div>
+                        <div
+                            class="relative z-10 w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center text-white border border-white/10 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                            <i class="fas fa-chess-knight text-2xl"></i>
+                        </div>
+                        <div class="relative z-10 w-full">
+                            <h3 class="text-xl font-bold mb-2 text-white">Strategic Thinking</h3>
+                            <p class="text-base text-gray-400 leading-relaxed font-light">Every project begins with
+                                understanding your business goals and target audience. Design is not just decoration —
+                                it's a business tool.</p>
+                        </div>
+                    </div>
+                    <!-- Point 2 -->
+                    <div class="bg-black/60 border border-white/5 rounded-3xl p-6 backdrop-blur-sm flex gap-6 hover:bg-white/5 hover:border-white/10 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-500 cursor-default group relative overflow-hidden"
+                        style="transition-delay: 50ms;">
+                        <div
+                            class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                        </div>
+                        <div
+                            class="relative z-10 w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center text-white border border-white/10 shadow-lg group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                            <i class="fas fa-gem text-2xl"></i>
+                        </div>
+                        <div class="relative z-10 w-full">
+                            <h3 class="text-xl font-bold mb-2 text-white">Premium Design</h3>
+                            <p class="text-base text-gray-400 leading-relaxed font-light">We create modern, high-quality
+                                visuals that make your brand stand out and look credible in today's competitive market.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Point 3 -->
+                    <div class="bg-black/60 border border-white/5 rounded-3xl p-6 backdrop-blur-sm flex gap-6 hover:bg-white/5 hover:border-white/10 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-500 cursor-default group relative overflow-hidden"
+                        style="transition-delay: 100ms;">
+                        <div
+                            class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                        </div>
+                        <div
+                            class="relative z-10 w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center text-white border border-white/10 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                            <i class="fas fa-laptop-code text-2xl"></i>
+                        </div>
+                        <div class="relative z-10 w-full">
+                            <h3 class="text-xl font-bold mb-2 text-white">Complete Digital Solutions</h3>
+                            <p class="text-base text-gray-400 leading-relaxed font-light">From branding and websites to
+                                content and digital marketing, we provide everything your business needs to grow online.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Point 4 -->
+                    <div class="bg-black/60 border border-white/5 rounded-3xl p-6 backdrop-blur-sm flex gap-6 hover:bg-white/5 hover:border-white/10 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-500 cursor-default group relative overflow-hidden"
+                        style="transition-delay: 150ms;">
+                        <div
+                            class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                        </div>
+                        <div
+                            class="relative z-10 w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center text-white border border-white/10 shadow-lg group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                            <i class="fas fa-arrow-up-right-dots text-2xl"></i>
+                        </div>
+                        <div class="relative z-10 w-full">
+                            <h3 class="text-xl font-bold mb-2 text-white">Built for Growth</h3>
+                            <p class="text-base text-gray-400 leading-relaxed font-light">Our work is designed not just
+                                for today, but for the future of your business. We build brands that scale.</p>
+                        </div>
+                    </div>
+                    <!-- Point 5 -->
+                    <div class="bg-black/60 border border-white/5 rounded-3xl p-6 backdrop-blur-sm flex gap-6 hover:bg-white/5 hover:border-white/10 hover:-translate-y-2 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] transition-all duration-500 cursor-default group relative overflow-hidden"
+                        style="transition-delay: 200ms;">
+                        <div
+                            class="absolute inset-0 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out z-0 pointer-events-none">
+                        </div>
+                        <div
+                            class="relative z-10 w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center text-white border border-white/10 shadow-lg group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                            <i class="fas fa-handshake text-2xl"></i>
+                        </div>
+                        <div class="relative z-10 w-full">
+                            <h3 class="text-xl font-bold mb-2 text-white">Collaborative Approach</h3>
+                            <p class="text-base text-gray-400 leading-relaxed font-light">We work closely with our
+                                clients
+                                to turn their ideas into powerful digital experiences. Your vision is always part of the
+                                process.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-20 fade-up">
+                <p class="text-2xl text-white font-semibold italic">"At Tinlo Ads, creativity meets strategy to build
+                    brands that people remember."</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Final CTA Section -->
+    <section id="contact" class="py-24 md:py-32 relative z-10 bg-transparent">
+        <div class="container mx-auto px-6 max-w-5xl">
+            <div class="text-center fade-up">
+                <h2 class="text-4xl md:text-7xl font-bold mb-8 text-white">Let’s Build Something Powerful</h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto font-light mb-12">Whether you’re starting fresh or
+                    scaling your business, we’re here to make it happen.</p>
+
+                <div class="flex flex-wrap justify-center gap-6">
+                    <a href="https://wa.me/yournumber"
+                        class="px-10 py-5 rounded-full bg-white text-dark font-bold uppercase tracking-widest hover:bg-primary hover:text-white transition-all duration-300 shadow-[0_0_30px_rgba(255,255,255,0.2)]">Start
+                        Your Project</a>
+                    <a href="tel:+yournumber"
+                        class="px-10 py-5 rounded-full border border-white/20 hover:border-white/60 hover:bg-white/5 transition-all duration-300 font-bold uppercase tracking-widest backdrop-blur-sm">Contact
+                        Us</a>
+                </div>
+            </div>
+
+            <!-- Simple contact form if needed -->
+            <div class="mt-20 bg-white/5 border border-white/10 rounded-[2rem] p-8 md:p-12 backdrop-blur-md max-w-2xl mx-auto fade-up"
+                style="transition-delay: 200ms;">
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Inquiry sent!');">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <input type="text" placeholder="Name"
+                            class="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-primary transition-colors">
+                        <input type="email" placeholder="Email"
+                            class="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-primary transition-colors">
+                    </div>
+                    <textarea rows="4" placeholder="How can we help you?"
+                        class="w-full bg-black/40 border border-white/10 rounded-xl px-5 py-4 text-white focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
+                    <button type="submit"
+                        class="w-full py-4 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-bold uppercase tracking-widest hover:opacity-90 transition-opacity">Send
+                        Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-black/50 backdrop-blur-md border-t border-white/10 text-center text-sm text-gray-600">
+        <p>© 2026 Tinlo Ads — Creative Studio. Crafting bold brands and digital experiences.</p>
+    </footer>
+
+    <!-- Custom Script -->
+    <script src="./script.js"></script>
+</body>
+
+</html>
